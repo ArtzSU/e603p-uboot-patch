@@ -1,5 +1,7 @@
 # e603p-uboot-patch
 
+<img width="447" height="447" alt="image" src="img/E603P.png" />
+
 Снимает лимит чтения 32 МиБ в вендорском U-Boot читалки **Topjoy E603P** (RK3326, Android 11, 5.76″ e-ink 920×680).
 После этого в режиме Loader читается весь eMMC: полный бэкап и рут через Magisk делаются без вскрытия корпуса.
 
@@ -13,6 +15,12 @@
 
 Это не secure boot. Лимит задаёт одна инструкция в `rkusb_read_sector`, и её нужно заменить: `b.ls` → `b`.
 Идея взята из [DorianRudolph/pinenotes](https://github.com/DorianRudolph/pinenotes): у PineNote тот же вендорский U-Boot.
+
+## Подходит ли ваше устройство
+
+    adb shell getprop ro.product.device       # E603P
+    adb shell getprop ro.board.platform       # rk3326
+    adb shell getprop ro.build.display.id     # проверено на WT576US20251023
 
 ## Файлы
 
